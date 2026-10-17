@@ -26,5 +26,11 @@ RUN --mount=type=cache,target=/root/.npm npm install --omit=dev \
 COPY --from=server-build /app/server/dist ./dist
 COPY --from=server-build /app/server/schema.sql ./schema.sql
 COPY --from=web-build /app/web/dist /app/web/dist
+# Run as an unprivileged user so a bug in the server cannot act as root.
+# uid 10001 owns the attachments folder mounted from the host.
+RUN useradd --uid 10001 --create-home app \
+  && mkdir -p /app/server/data/attachments \
+  && chown -R app:app /app/server/data
+USER app
 EXPOSE 3001
 CMD ["node", "dist/index.js"]
