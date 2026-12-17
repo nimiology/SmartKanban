@@ -24,6 +24,7 @@ import { cardLinkRoutes } from './routes/card_links.js';
 import { chatRoutes } from './routes/chat.js';
 import { notificationRoutes } from './routes/notifications.js';
 import { qrRoutes } from './routes/qr.js';
+import { corsOrigins } from './cors_origins.js';
 import { wsRoutes } from './ws.js';
 import { startTelegramBot } from './telegram/bot.js';
 import { enqueueBrainstorm } from './ai/brainstorm_queue.js';
@@ -45,7 +46,7 @@ app.setErrorHandler((err, _req, reply) => {
 });
 
 await app.register(cors, {
-  origin: true,
+  origin: corsOrigins(),
   credentials: true,
 });
 await app.register(cookie, { secret: process.env.COOKIE_SECRET ?? 'dev-cookie-secret-change-me' });
